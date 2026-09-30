@@ -1,0 +1,13 @@
+out/
+.cache/
+test/
+CLAUDE.md
+compile_commands.json
+
+
+*.a
+*.o
+*.d
+a.out
+
+
