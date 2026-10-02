@@ -14,7 +14,7 @@ add_library(ptmath STATIC)
 
 target_sources(ptmath
 	PRIVATE
-	${SRC_DIR}test.c
+	${SRC_DIR}vector.c
 
 
 	PUBLIC
@@ -22,6 +22,4 @@ target_sources(ptmath
 		TYPE HEADERS
 		BASE_DIRS
 			${PUBLIC_INC_DIR}
-		FILES
-			${PUBLIC_INC_DIR}/ptmath/libptmath.h
 )
