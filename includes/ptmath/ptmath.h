@@ -6,7 +6,7 @@
 #define Y 2 * sizeof(float)
 #define Z 3 * sizeof(float)
 
-#include <ptmath/vector.h>
+#include <ptmath/matrix.h>
 
 void test_print();
 
