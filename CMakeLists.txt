@@ -15,6 +15,7 @@ add_library(ptmath STATIC)
 target_sources(ptmath
 	PRIVATE
 	${SRC_DIR}vector.c
+	${SRC_DIR}matrix.c
 
 
 	PUBLIC

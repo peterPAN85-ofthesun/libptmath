@@ -1,5 +1,6 @@
 #include "internal.h"
 #include <ptmath/ptmath.h>
+#include <stdio.h>
 #include <stdlib.h>
 
 t_matrix	*new_matrix(unsigned int x_size, unsigned int y_size)
@@ -10,55 +11,180 @@ t_matrix	*new_matrix(unsigned int x_size, unsigned int y_size)
 
 	x = 0;
 	y = 0;
-	result->x_size = x;
-	result->y_size = y;
 	result = malloc(sizeof(t_matrix));
-
-	while (result != NULL && x < x_size)
+	if (result != NULL)
 	{
-		if (addColumn_matrix(result) == NULL)
+		result->x_size = 0;
+		result->y_size = 0;
+		result->values = NULL;
+		while (x < x_size)
 		{
-			free_matrix(result);
-			return (NULL);
+			if (result->x_size == addColumn_matrix(result))
+			{
+				free_matrix(result);
+				return (NULL);
+			}
+			x++;
+			result->x_size = x;
 		}
-		x++;
-		result->x_size = x;
-	}
-	while (y < y_size)
-	{
-		if (addRow_matrix(result) == NULL)
+		while (y < y_size)
 		{
-			free_matrix(result);
-			return (NULL);
+			if (result->y_size == addRow_matrix(result))
+			{
+				free_matrix(result);
+				return (NULL);
+			}
+			y++;
+			result->y_size = y;
 		}
-		y++;
-		result->y_size = y;
+		init_matrix(result);
 	}
-	init_matrix(result);
 	return (result);
 }
 
-int	*get_matrix(t_matrix *matrix, unsigned int x, unsigned int y)
+int	addColumn_matrix(t_matrix *matrix)
+{
+	t_matrixColumn	*new_col;
+	t_matrixRow		*new_row;
+	unsigned int	y;
+
+	y = 0;
+	new_col = malloc(sizeof(t_matrixColumn));
+	if (new_col != NULL)
+	{
+		if (matrix->values == NULL)
+		{
+			new_col->index = 0;
+			new_col->nextColumn = NULL;
+			new_col->row = NULL;
+			matrix->values = new_col;
+		}
+		else
+		{
+			new_col->nextColumn = matrix->values;
+			new_col->index = matrix->values->index + 1;
+			new_col->row = NULL;
+			matrix->values = new_col;
+		}
+		while (y < matrix->y_size)
+		{
+			new_row = malloc(sizeof(t_matrixRow));
+			if (new_row == NULL)
+			{
+				while (new_col->row != NULL)
+				{
+					new_row = new_col->row->nextRow;
+					free(new_col->row);
+					new_col->row = new_row;
+				}
+				matrix->values = matrix->values->nextColumn;
+				free(new_col);
+				break ;
+			}
+			new_row->value = 0.0f;
+			if (new_col->row == NULL)
+			{
+				new_col->row = new_row;
+				new_row->index = 0;
+				new_row->nextRow = NULL;
+			}
+			else
+			{
+				new_row->nextRow = new_col->row;
+				new_col->row = new_row;
+				new_row->index = new_row->nextRow->index + 1;
+			}
+			y++;
+		}
+		matrix->x_size = matrix->values->index + 1;
+	}
+	return (matrix->x_size);
+}
+
+int	addRow_matrix(t_matrix *matrix)
+{
+	t_matrixRow		*new_row;
+	t_matrixColumn	*col_target;
+	unsigned int	x;
+
+	col_target = matrix->values;
+	while (col_target != NULL)
+	{
+		new_row = malloc(sizeof(t_matrixRow));
+		if (new_row == NULL)
+		{
+			break ;
+		}
+		new_row->value = 0.0f;
+		if (col_target->row == NULL)
+		{
+			new_row->nextRow = NULL;
+			new_row->index = 0;
+			col_target->row = new_row;
+		}
+		else
+		{
+			new_row->nextRow = col_target->row;
+			new_row->index = new_row->nextRow->index + 1;
+			col_target->row = new_row;
+		}
+		col_target = col_target->nextColumn;
+	}
+	if (col_target != NULL)
+	{
+		col_target = matrix->values;
+		while (col_target->row->index != matrix->y_size)
+		{
+			new_row = col_target->row;
+			col_target->row = col_target->row->nextRow;
+			free(new_row);
+			col_target = col_target->nextColumn;
+		}
+	}
+	matrix->y_size = matrix->values->row->index + 1;
+	return (matrix->y_size);
+}
+
+void	free_matrix(t_matrix *matrix)
 {
 	t_matrixColumn	*col_target;
 	t_matrixRow		*row_target;
-	unsigned int x_size;
-	unsigned int y_size;
 
-	x_size = matrix->x_size;
-	y_size = matrix->y_size;
+	col_target = matrix->values;
+	while (col_target != NULL)
+	{
+		row_target = col_target->row;
+		while (row_target != NULL)
+		{
+			col_target->row = row_target->nextRow;
+			free(row_target);
+			row_target = col_target->row;
+		}
+		matrix->values = col_target->nextColumn;
+		free(col_target);
+		col_target = matrix->values;
+	}
+	free(matrix);
+}
+
+float	*get_matrix(t_matrix *matrix, unsigned int x, unsigned int y)
+{
+	t_matrixColumn	*col_target;
+	t_matrixRow		*row_target;
+
 	col_target = matrix->values;
 	row_target = NULL;
-	while ((x_size - x) > 0 && col_target != NULL)
+	if (col_target != NULL)
 	{
-		x++;
-		col_target = col_target->nextColumn;
-	}
-	row_target = col_target->row;
-	while ((y_size - y) > 0 && row_target != NULL)
-	{
-		y++;
-		row_target = row_target->nextRow;
+		while (col_target->index > x)
+		{
+			col_target = col_target->nextColumn;
+		}
+		row_target = col_target->row;
+		while (row_target->index > y && row_target != NULL)
+		{
+			row_target = row_target->nextRow;
+		}
 	}
 	if (row_target != NULL && col_target != NULL)
 	{
@@ -67,28 +193,24 @@ int	*get_matrix(t_matrix *matrix, unsigned int x, unsigned int y)
 	return (NULL);
 }
 
-int	*set_matrix(t_matrix *matrix, unsigned int x, unsigned int y, int value)
+float	*set_matrix(t_matrix *matrix, unsigned int x, unsigned int y, int value)
 {
 	t_matrixColumn	*col_target;
 	t_matrixRow		*row_target;
-	unsigned int x_size;
-	unsigned int y_size;
 
-
-	x_size = matrix->x_size;
-	y_size = matrix->y_size;
 	col_target = matrix->values;
 	row_target = NULL;
-	while ((x_size - x) > 0 && col_target != NULL)
+	if (col_target != NULL)
 	{
-		x++;
-		col_target = col_target->nextColumn;
-	}
-	row_target = col_target->row;
-	while ((y_size - y) > 0 && row_target != NULL)
-	{
-		y++;
-		row_target = row_target->nextRow;
+		while (col_target->index > x)
+		{
+			col_target = col_target->nextColumn;
+		}
+		row_target = col_target->row;
+		while (row_target->index > y && row_target != NULL)
+		{
+			row_target = row_target->nextRow;
+		}
 	}
 	if (row_target != NULL && col_target != NULL)
 	{
@@ -100,96 +222,83 @@ int	*set_matrix(t_matrix *matrix, unsigned int x, unsigned int y, int value)
 
 void	init_matrix(t_matrix *matrix)
 {
-	unsigned int x;
-	unsigned int y;
-	t_matrixColumn *col_target;
-	t_matrixRow *row_target;
+	t_matrixColumn	*col_target;
+	t_matrixRow		*row_target;
 
-	x = 0;
-	y = 0;
 	col_target = matrix->values;
 	row_target = NULL;
-	while(col_target != NULL)
+	while (col_target != NULL)
 	{
 		row_target = col_target->row;
-		while(row_target != NULL)
+		while (row_target != NULL)
 		{
-			if (x == y)
-				row_target->value = 1;
-				
-			row_target = row_target->nextRow;
-			y++;
-		}
-		col_target = col_target->nextColumn;
-		x++;
-	}
-}
-
-
-
-
-
-
-
-
-
-/*
-void *actions_inMatrix(t_matrix matrix, int (*condition)(unsigned int, unsigned int), void *(*action)(int*))
-{
-	unsigned int x;
-	unsigned int y;
-	t_matrixColumn *col_target;
-	t_matrixRow *row_target;
-	void *result;
-
-	x = 0;
-	y = 0;
-	
-	col_target = matrix.values;
-	row_target = NULL;
-	while(col_target != NULL)
-	{
-		row_target = col_target->row;
-		while(row_target != NULL)
-		{
-			if ((*condition)(x, y))
+			if (row_target->index == col_target->index)
 			{
-				result = (*action)(&(row_target->value));
-				if (result == NULL)
-					return (NULL);
+				row_target->value = 1.0f;
 			}
 			row_target = row_target->nextRow;
-			y++;
 		}
 		col_target = col_target->nextColumn;
-		x++;
 	}
-	return (result);
 }
-*/
 
+void	print_matrix(t_matrix *matrix)
+{
+	unsigned int	x;
+	unsigned int	y;
 
+	y = 0;
+	while (y < matrix->y_size)
+	{
+		x = 0;
+		while (x < matrix->x_size)
+		{
+			if (x != matrix->x_size - 1)
+			{
+				printf("%f ", *get_matrix(matrix, x, y));
+			}
+			else
+			{
+				printf("%f", *get_matrix(matrix, x, y));
+			}
+			x++;
+		}
+		printf("\n");
+		y++;
+	}
+}
 
+/*
+void	*actions_inMatrix(t_matrix matrix, int (*condition)(unsigned int,
+unsigned int), void *(*action)(int*))
+{
+unsigned int	x;
+unsigned int	y;
+t_matrixColumn	*col_target;
+t_matrixRow		*row_target;
+void			*result;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+x = 0;
+y = 0;
+col_target = matrix.values;
+row_target = NULL;
+while(col_target != NULL)
+{
+row_target = col_target->row;
+while(row_target != NULL)
+{
+if	((*condition)(x, y))
+{
+result = (*action)(&(row_target->value));
+if (result == NULL)
+return (NULL);
+}
+row_target = row_target->nextRow;
+y++;
+}
+col_target = col_target->nextColumn;
+x++;
+}
+return (result);
+}
+ */
