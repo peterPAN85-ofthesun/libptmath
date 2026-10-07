@@ -50,6 +50,10 @@ int	addColumn_matrix(t_matrix *matrix)
 
 	y = 0;
 	new_col = malloc(sizeof(t_matrixColumn));
+	if (matrix == NULL)
+	{
+		return (0);
+	}
 	if (new_col != NULL)
 	{
 		if (matrix->values == NULL)
@@ -107,6 +111,10 @@ int	addRow_matrix(t_matrix *matrix)
 	t_matrixColumn	*col_target;
 	unsigned int	x;
 
+	if (matrix == NULL)
+	{
+		return (0);
+	}
 	col_target = matrix->values;
 	while (col_target != NULL)
 	{
@@ -150,6 +158,10 @@ void	free_matrix(t_matrix *matrix)
 	t_matrixColumn	*col_target;
 	t_matrixRow		*row_target;
 
+	if (matrix == NULL)
+	{
+		return ;
+	}
 	col_target = matrix->values;
 	while (col_target != NULL)
 	{
@@ -172,6 +184,10 @@ float	*get_matrix(t_matrix *matrix, unsigned int x, unsigned int y)
 	t_matrixColumn	*col_target;
 	t_matrixRow		*row_target;
 
+	if (matrix == NULL)
+	{
+		return (NULL);
+	}
 	col_target = matrix->values;
 	row_target = NULL;
 	if (col_target != NULL)
@@ -198,6 +214,10 @@ float	*set_matrix(t_matrix *matrix, unsigned int x, unsigned int y, int value)
 	t_matrixColumn	*col_target;
 	t_matrixRow		*row_target;
 
+	if (matrix == NULL)
+	{
+		return (NULL);
+	}
 	col_target = matrix->values;
 	row_target = NULL;
 	if (col_target != NULL)
@@ -225,9 +245,13 @@ void	init_matrix(t_matrix *matrix)
 	t_matrixColumn	*col_target;
 	t_matrixRow		*row_target;
 
+	if (matrix == NULL)
+	{
+		return ;
+	}
 	col_target = matrix->values;
 	row_target = NULL;
-	while (col_target != NULL)
+	while (col_target != NULL && matrix)
 	{
 		row_target = col_target->row;
 		while (row_target != NULL)
@@ -248,7 +272,7 @@ void	print_matrix(t_matrix *matrix)
 	unsigned int	y;
 
 	y = 0;
-	while (y < matrix->y_size)
+	while (matrix && y < matrix->y_size)
 	{
 		x = 0;
 		while (x < matrix->x_size)
