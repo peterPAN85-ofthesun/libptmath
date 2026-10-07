@@ -1,0 +1,857 @@
+desc: --stacks=yes --peak-inaccuracy=1.0 --massif-out-file=out.log
+cmd: ./a.out
+time_unit: i
+#-----------
+snapshot=0
+#-----------
+time=0
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=1
+#-----------
+time=1784
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=5552
+heap_tree=empty
+#-----------
+snapshot=2
+#-----------
+time=19752
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=296
+heap_tree=empty
+#-----------
+snapshot=3
+#-----------
+time=23963
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=928
+heap_tree=empty
+#-----------
+snapshot=4
+#-----------
+time=26623
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=904
+heap_tree=detailed
+n0: 0 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+#-----------
+snapshot=5
+#-----------
+time=31420
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=5360
+heap_tree=empty
+#-----------
+snapshot=6
+#-----------
+time=35750
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=7288
+heap_tree=peak
+n0: 0 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+#-----------
+snapshot=7
+#-----------
+time=41492
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=4464
+heap_tree=empty
+#-----------
+snapshot=8
+#-----------
+time=44611
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=5008
+heap_tree=empty
+#-----------
+snapshot=9
+#-----------
+time=48680
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=2680
+heap_tree=empty
+#-----------
+snapshot=10
+#-----------
+time=53647
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1288
+heap_tree=detailed
+n0: 0 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+#-----------
+snapshot=11
+#-----------
+time=60061
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1304
+heap_tree=empty
+#-----------
+snapshot=12
+#-----------
+time=63749
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=952
+heap_tree=empty
+#-----------
+snapshot=13
+#-----------
+time=74232
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1256
+heap_tree=empty
+#-----------
+snapshot=14
+#-----------
+time=77281
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1840
+heap_tree=detailed
+n0: 0 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+#-----------
+snapshot=15
+#-----------
+time=81630
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1552
+heap_tree=empty
+#-----------
+snapshot=16
+#-----------
+time=84857
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1736
+heap_tree=empty
+#-----------
+snapshot=17
+#-----------
+time=89139
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1736
+heap_tree=empty
+#-----------
+snapshot=18
+#-----------
+time=94631
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1736
+heap_tree=empty
+#-----------
+snapshot=19
+#-----------
+time=97606
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1736
+heap_tree=detailed
+n0: 0 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+#-----------
+snapshot=20
+#-----------
+time=102742
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1320
+heap_tree=empty
+#-----------
+snapshot=21
+#-----------
+time=106559
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1552
+heap_tree=empty
+#-----------
+snapshot=22
+#-----------
+time=111626
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1736
+heap_tree=empty
+#-----------
+snapshot=23
+#-----------
+time=116457
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1536
+heap_tree=empty
+#-----------
+snapshot=24
+#-----------
+time=122489
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1552
+heap_tree=empty
+#-----------
+snapshot=25
+#-----------
+time=127415
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1320
+heap_tree=empty
+#-----------
+snapshot=26
+#-----------
+time=131381
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1256
+heap_tree=empty
+#-----------
+snapshot=27
+#-----------
+time=134478
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1496
+heap_tree=detailed
+n0: 0 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+#-----------
+snapshot=28
+#-----------
+time=139793
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1256
+heap_tree=empty
+#-----------
+snapshot=29
+#-----------
+time=144750
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1736
+heap_tree=empty
+#-----------
+snapshot=30
+#-----------
+time=148554
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1792
+heap_tree=empty
+#-----------
+snapshot=31
+#-----------
+time=151469
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1736
+heap_tree=empty
+#-----------
+snapshot=32
+#-----------
+time=156612
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1736
+heap_tree=empty
+#-----------
+snapshot=33
+#-----------
+time=161722
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1736
+heap_tree=empty
+#-----------
+snapshot=34
+#-----------
+time=165113
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1496
+heap_tree=empty
+#-----------
+snapshot=35
+#-----------
+time=170201
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1256
+heap_tree=empty
+#-----------
+snapshot=36
+#-----------
+time=175368
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1496
+heap_tree=detailed
+n0: 0 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+#-----------
+snapshot=37
+#-----------
+time=180498
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1552
+heap_tree=empty
+#-----------
+snapshot=38
+#-----------
+time=185553
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1552
+heap_tree=empty
+#-----------
+snapshot=39
+#-----------
+time=189208
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1224
+heap_tree=empty
+#-----------
+snapshot=40
+#-----------
+time=192613
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1392
+heap_tree=detailed
+n0: 0 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+#-----------
+snapshot=41
+#-----------
+time=196233
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=1960
+heap_tree=empty
+#-----------
+snapshot=42
+#-----------
+time=199523
+mem_heap_B=368
+mem_heap_extra_B=200
+mem_stacks_B=2808
+heap_tree=empty
+#-----------
+snapshot=43
+#-----------
+time=204449
+mem_heap_B=1392
+mem_heap_extra_B=208
+mem_stacks_B=2224
+heap_tree=empty
+#-----------
+snapshot=44
+#-----------
+time=209381
+mem_heap_B=1392
+mem_heap_extra_B=208
+mem_stacks_B=2848
+heap_tree=detailed
+n4: 1392 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 1024 0x4A60097: _IO_file_doallocate (filedoalloc.c:91)
+  n1: 1024 0x4A707C5: _IO_doallocbuf (genops.c:373)
+   n1: 1024 0x4A707C5: _IO_doallocbuf (genops.c:368)
+    n1: 1024 0x4A6E588: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:797)
+     n1: 1024 0x4A6F27F: _IO_new_file_xsputn (fileops.c:1323)
+      n1: 1024 0x4A6F27F: _IO_file_xsputn@@GLIBC_2.2.5 (fileops.c:1276)
+       n1: 1024 0x4A3B1C5: __printf_buffer_flush_to_file (printf_buffer_to_file.c:59)
+        n1: 1024 0x4A3B2AB: __printf_buffer_to_file_done (printf_buffer_to_file.c:120)
+         n1: 1024 0x4A46BB0: __vfprintf_internal (vfprintf-internal.c:1549)
+          n1: 1024 0x4A3A962: printf (printf.c:33)
+           n1: 1024 0x400186C: print_matrix (matrix.c:258)
+            n0: 1024 0x400109A: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+ n1: 256 0x40014AB: addRow_matrix (matrix.c:113)
+  n1: 256 0x4001284: new_matrix (matrix.c:32)
+   n0: 256 0x400108F: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+ n1: 96 0x40012E4: addColumn_matrix (matrix.c:52)
+  n1: 96 0x4001243: new_matrix (matrix.c:22)
+   n0: 96 0x400108F: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+ n0: 16 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=45
+#-----------
+time=214328
+mem_heap_B=1392
+mem_heap_extra_B=208
+mem_stacks_B=2216
+heap_tree=empty
+#-----------
+snapshot=46
+#-----------
+time=219258
+mem_heap_B=1392
+mem_heap_extra_B=208
+mem_stacks_B=2448
+heap_tree=empty
+#-----------
+snapshot=47
+#-----------
+time=224283
+mem_heap_B=1392
+mem_heap_extra_B=208
+mem_stacks_B=2216
+heap_tree=empty
+#-----------
+snapshot=48
+#-----------
+time=229262
+mem_heap_B=1456
+mem_heap_extra_B=240
+mem_stacks_B=2216
+heap_tree=empty
+#-----------
+snapshot=49
+#-----------
+time=235875
+mem_heap_B=1456
+mem_heap_extra_B=240
+mem_stacks_B=888
+heap_tree=empty
+#-----------
+snapshot=50
+#-----------
+time=237731
+mem_heap_B=1456
+mem_heap_extra_B=240
+mem_stacks_B=2216
+heap_tree=empty
+#-----------
+snapshot=51
+#-----------
+time=239528
+mem_heap_B=1456
+mem_heap_extra_B=240
+mem_stacks_B=2848
+heap_tree=empty
+#-----------
+snapshot=52
+#-----------
+time=241312
+mem_heap_B=1456
+mem_heap_extra_B=240
+mem_stacks_B=2976
+heap_tree=empty
+#-----------
+snapshot=53
+#-----------
+time=243118
+mem_heap_B=1456
+mem_heap_extra_B=240
+mem_stacks_B=2952
+heap_tree=detailed
+n4: 1456 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 1024 0x4A60097: _IO_file_doallocate (filedoalloc.c:91)
+  n1: 1024 0x4A707C5: _IO_doallocbuf (genops.c:373)
+   n1: 1024 0x4A707C5: _IO_doallocbuf (genops.c:368)
+    n1: 1024 0x4A6E588: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:797)
+     n1: 1024 0x4A6F27F: _IO_new_file_xsputn (fileops.c:1323)
+      n1: 1024 0x4A6F27F: _IO_file_xsputn@@GLIBC_2.2.5 (fileops.c:1276)
+       n1: 1024 0x4A3B1C5: __printf_buffer_flush_to_file (printf_buffer_to_file.c:59)
+        n1: 1024 0x4A3B2AB: __printf_buffer_to_file_done (printf_buffer_to_file.c:120)
+         n1: 1024 0x4A46BB0: __vfprintf_internal (vfprintf-internal.c:1549)
+          n1: 1024 0x4A3A962: printf (printf.c:33)
+           n1: 1024 0x400186C: print_matrix (matrix.c:258)
+            n0: 1024 0x400109A: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+ n2: 320 0x40014AB: addRow_matrix (matrix.c:113)
+  n1: 256 0x4001284: new_matrix (matrix.c:32)
+   n0: 256 0x400108F: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+  n0: 64 0x40010A2: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+ n1: 96 0x40012E4: addColumn_matrix (matrix.c:52)
+  n1: 96 0x4001243: new_matrix (matrix.c:22)
+   n0: 96 0x400108F: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+ n0: 16 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=54
+#-----------
+time=244907
+mem_heap_B=1456
+mem_heap_extra_B=240
+mem_stacks_B=3032
+heap_tree=empty
+#-----------
+snapshot=55
+#-----------
+time=246692
+mem_heap_B=1456
+mem_heap_extra_B=240
+mem_stacks_B=3032
+heap_tree=empty
+#-----------
+snapshot=56
+#-----------
+time=248477
+mem_heap_B=1456
+mem_heap_extra_B=240
+mem_stacks_B=2992
+heap_tree=empty
+#-----------
+snapshot=57
+#-----------
+time=250274
+mem_heap_B=1456
+mem_heap_extra_B=240
+mem_stacks_B=3032
+heap_tree=empty
+#-----------
+snapshot=58
+#-----------
+time=252141
+mem_heap_B=1456
+mem_heap_extra_B=240
+mem_stacks_B=2984
+heap_tree=empty
+#-----------
+snapshot=59
+#-----------
+time=253933
+mem_heap_B=1456
+mem_heap_extra_B=240
+mem_stacks_B=2256
+heap_tree=empty
+#-----------
+snapshot=60
+#-----------
+time=255720
+mem_heap_B=1456
+mem_heap_extra_B=240
+mem_stacks_B=592
+heap_tree=empty
+#-----------
+snapshot=61
+#-----------
+time=257504
+mem_heap_B=1456
+mem_heap_extra_B=240
+mem_stacks_B=1032
+heap_tree=empty
+#-----------
+snapshot=62
+#-----------
+time=259289
+mem_heap_B=1456
+mem_heap_extra_B=240
+mem_stacks_B=368
+heap_tree=empty
+#-----------
+snapshot=63
+#-----------
+time=261165
+mem_heap_B=1456
+mem_heap_extra_B=240
+mem_stacks_B=2216
+heap_tree=detailed
+n4: 1456 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 1024 0x4A60097: _IO_file_doallocate (filedoalloc.c:91)
+  n1: 1024 0x4A707C5: _IO_doallocbuf (genops.c:373)
+   n1: 1024 0x4A707C5: _IO_doallocbuf (genops.c:368)
+    n1: 1024 0x4A6E588: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:797)
+     n1: 1024 0x4A6F27F: _IO_new_file_xsputn (fileops.c:1323)
+      n1: 1024 0x4A6F27F: _IO_file_xsputn@@GLIBC_2.2.5 (fileops.c:1276)
+       n1: 1024 0x4A3B1C5: __printf_buffer_flush_to_file (printf_buffer_to_file.c:59)
+        n1: 1024 0x4A3B2AB: __printf_buffer_to_file_done (printf_buffer_to_file.c:120)
+         n1: 1024 0x4A46BB0: __vfprintf_internal (vfprintf-internal.c:1549)
+          n1: 1024 0x4A3A962: printf (printf.c:33)
+           n1: 1024 0x400186C: print_matrix (matrix.c:258)
+            n0: 1024 0x400109A: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+ n2: 320 0x40014AB: addRow_matrix (matrix.c:113)
+  n1: 256 0x4001284: new_matrix (matrix.c:32)
+   n0: 256 0x400108F: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+  n0: 64 0x40010A2: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+ n1: 96 0x40012E4: addColumn_matrix (matrix.c:52)
+  n1: 96 0x4001243: new_matrix (matrix.c:22)
+   n0: 96 0x400108F: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+ n0: 16 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=64
+#-----------
+time=262971
+mem_heap_B=1456
+mem_heap_extra_B=240
+mem_stacks_B=520
+heap_tree=empty
+#-----------
+snapshot=65
+#-----------
+time=264794
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=2984
+heap_tree=empty
+#-----------
+snapshot=66
+#-----------
+time=266579
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=2216
+heap_tree=empty
+#-----------
+snapshot=67
+#-----------
+time=268423
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=1032
+heap_tree=empty
+#-----------
+snapshot=68
+#-----------
+time=270251
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=360
+heap_tree=empty
+#-----------
+snapshot=69
+#-----------
+time=272102
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=360
+heap_tree=empty
+#-----------
+snapshot=70
+#-----------
+time=273911
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=2208
+heap_tree=empty
+#-----------
+snapshot=71
+#-----------
+time=275695
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=2216
+heap_tree=empty
+#-----------
+snapshot=72
+#-----------
+time=277493
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=2848
+heap_tree=empty
+#-----------
+snapshot=73
+#-----------
+time=279277
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=2976
+heap_tree=detailed
+n5: 1560 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 1024 0x4A60097: _IO_file_doallocate (filedoalloc.c:91)
+  n1: 1024 0x4A707C5: _IO_doallocbuf (genops.c:373)
+   n1: 1024 0x4A707C5: _IO_doallocbuf (genops.c:368)
+    n1: 1024 0x4A6E588: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:797)
+     n1: 1024 0x4A6F27F: _IO_new_file_xsputn (fileops.c:1323)
+      n1: 1024 0x4A6F27F: _IO_file_xsputn@@GLIBC_2.2.5 (fileops.c:1276)
+       n1: 1024 0x4A3B1C5: __printf_buffer_flush_to_file (printf_buffer_to_file.c:59)
+        n1: 1024 0x4A3B2AB: __printf_buffer_to_file_done (printf_buffer_to_file.c:120)
+         n1: 1024 0x4A46BB0: __vfprintf_internal (vfprintf-internal.c:1549)
+          n1: 1024 0x4A3A962: printf (printf.c:33)
+           n1: 1024 0x400186C: print_matrix (matrix.c:258)
+            n0: 1024 0x400109A: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+ n2: 320 0x40014AB: addRow_matrix (matrix.c:113)
+  n1: 256 0x4001284: new_matrix (matrix.c:32)
+   n0: 256 0x400108F: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+  n0: 64 0x40010A2: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+ n2: 120 0x40012E4: addColumn_matrix (matrix.c:52)
+  n1: 96 0x4001243: new_matrix (matrix.c:22)
+   n0: 96 0x400108F: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+  n0: 24 in 1 place, below massif's threshold (1.00%)
+ n1: 80 0x400137E: addColumn_matrix (matrix.c:71)
+  n0: 80 0x40010CA: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+ n0: 16 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=74
+#-----------
+time=281090
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=2952
+heap_tree=empty
+#-----------
+snapshot=75
+#-----------
+time=282876
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=2992
+heap_tree=empty
+#-----------
+snapshot=76
+#-----------
+time=284678
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=3032
+heap_tree=empty
+#-----------
+snapshot=77
+#-----------
+time=286462
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=2984
+heap_tree=empty
+#-----------
+snapshot=78
+#-----------
+time=288303
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=2984
+heap_tree=empty
+#-----------
+snapshot=79
+#-----------
+time=290136
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=2984
+heap_tree=empty
+#-----------
+snapshot=80
+#-----------
+time=291921
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=2264
+heap_tree=empty
+#-----------
+snapshot=81
+#-----------
+time=293711
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=1032
+heap_tree=empty
+#-----------
+snapshot=82
+#-----------
+time=295499
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=368
+heap_tree=empty
+#-----------
+snapshot=83
+#-----------
+time=297308
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=360
+heap_tree=detailed
+n5: 1560 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 1024 0x4A60097: _IO_file_doallocate (filedoalloc.c:91)
+  n1: 1024 0x4A707C5: _IO_doallocbuf (genops.c:373)
+   n1: 1024 0x4A707C5: _IO_doallocbuf (genops.c:368)
+    n1: 1024 0x4A6E588: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:797)
+     n1: 1024 0x4A6F27F: _IO_new_file_xsputn (fileops.c:1323)
+      n1: 1024 0x4A6F27F: _IO_file_xsputn@@GLIBC_2.2.5 (fileops.c:1276)
+       n1: 1024 0x4A3B1C5: __printf_buffer_flush_to_file (printf_buffer_to_file.c:59)
+        n1: 1024 0x4A3B2AB: __printf_buffer_to_file_done (printf_buffer_to_file.c:120)
+         n1: 1024 0x4A46BB0: __vfprintf_internal (vfprintf-internal.c:1549)
+          n1: 1024 0x4A3A962: printf (printf.c:33)
+           n1: 1024 0x400186C: print_matrix (matrix.c:258)
+            n0: 1024 0x400109A: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+ n2: 320 0x40014AB: addRow_matrix (matrix.c:113)
+  n1: 256 0x4001284: new_matrix (matrix.c:32)
+   n0: 256 0x400108F: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+  n0: 64 0x40010A2: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+ n2: 120 0x40012E4: addColumn_matrix (matrix.c:52)
+  n1: 96 0x4001243: new_matrix (matrix.c:22)
+   n0: 96 0x400108F: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+  n0: 24 0x40010CA: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+ n1: 80 0x400137E: addColumn_matrix (matrix.c:71)
+  n0: 80 0x40010CA: main (in /home/gregoire/Documents/Scripts/libptmath/test/a.out)
+ n0: 16 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=84
+#-----------
+time=299094
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=2216
+heap_tree=empty
+#-----------
+snapshot=85
+#-----------
+time=300889
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=2448
+heap_tree=empty
+#-----------
+snapshot=86
+#-----------
+time=302684
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=2944
+heap_tree=empty
+#-----------
+snapshot=87
+#-----------
+time=304473
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=2984
+heap_tree=empty
+#-----------
+snapshot=88
+#-----------
+time=306280
+mem_heap_B=1560
+mem_heap_extra_B=296
+mem_stacks_B=1544
+heap_tree=empty
+#-----------
+snapshot=89
+#-----------
+time=308089
+mem_heap_B=1024
+mem_heap_extra_B=8
+mem_stacks_B=784
+heap_tree=empty
+#-----------
+snapshot=90
+#-----------
+time=309880
+mem_heap_B=1024
+mem_heap_extra_B=8
+mem_stacks_B=744
+heap_tree=empty
+#-----------
+snapshot=91
+#-----------
+time=311664
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=528
+heap_tree=empty
