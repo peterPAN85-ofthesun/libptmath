@@ -42,6 +42,57 @@ t_matrix	*new_matrix(unsigned int x_size, unsigned int y_size)
 	return (result);
 }
 
+void	free_matrix(t_matrix *matrix)
+{
+	t_matrixColumn	*col_target;
+	t_matrixRow		*row_target;
+
+	if (matrix == NULL)
+	{
+		return;
+	}
+	col_target = matrix->values;
+	while (col_target != NULL)
+	{
+		row_target = col_target->row;
+		while (row_target != NULL)
+		{
+			col_target->row = row_target->nextRow;
+			free(row_target);
+			row_target = col_target->row;
+		}
+		matrix->values = col_target->nextColumn;
+		free(col_target);
+		col_target = matrix->values;
+	}
+	free(matrix);
+}
+
+void	print_matrix(t_matrix *matrix)
+{
+	unsigned int	x;
+	unsigned int	y;
+
+	y = 0;
+	while (matrix && y < matrix->y_size)
+	{
+		x = 0;
+		while (x < matrix->x_size)
+		{
+			if (x != matrix->x_size - 1)
+			{
+				printf("%f ", *get_matrix(matrix, x, y));
+			} else
+			{
+				printf("%f", *get_matrix(matrix, x, y));
+			}
+			x++;
+		}
+		printf("\n");
+		y++;
+	}
+}
+
 int	addColumn_matrix(t_matrix *matrix)
 {
 	t_matrixColumn	*new_col;
@@ -49,11 +100,11 @@ int	addColumn_matrix(t_matrix *matrix)
 	unsigned int	y;
 
 	y = 0;
-	new_col = malloc(sizeof(t_matrixColumn));
 	if (matrix == NULL)
 	{
 		return (0);
 	}
+	new_col = malloc(sizeof(t_matrixColumn));
 	if (new_col != NULL)
 	{
 		if (matrix->values == NULL)
@@ -62,8 +113,7 @@ int	addColumn_matrix(t_matrix *matrix)
 			new_col->nextColumn = NULL;
 			new_col->row = NULL;
 			matrix->values = new_col;
-		}
-		else
+		} else
 		{
 			new_col->nextColumn = matrix->values;
 			new_col->index = matrix->values->index + 1;
@@ -83,7 +133,7 @@ int	addColumn_matrix(t_matrix *matrix)
 				}
 				matrix->values = matrix->values->nextColumn;
 				free(new_col);
-				break ;
+				break;
 			}
 			new_row->value = 0.0f;
 			if (new_col->row == NULL)
@@ -91,8 +141,7 @@ int	addColumn_matrix(t_matrix *matrix)
 				new_col->row = new_row;
 				new_row->index = 0;
 				new_row->nextRow = NULL;
-			}
-			else
+			} else
 			{
 				new_row->nextRow = new_col->row;
 				new_col->row = new_row;
@@ -121,7 +170,7 @@ int	addRow_matrix(t_matrix *matrix)
 		new_row = malloc(sizeof(t_matrixRow));
 		if (new_row == NULL)
 		{
-			break ;
+			break;
 		}
 		new_row->value = 0.0f;
 		if (col_target->row == NULL)
@@ -129,8 +178,7 @@ int	addRow_matrix(t_matrix *matrix)
 			new_row->nextRow = NULL;
 			new_row->index = 0;
 			col_target->row = new_row;
-		}
-		else
+		} else
 		{
 			new_row->nextRow = col_target->row;
 			new_row->index = new_row->nextRow->index + 1;
@@ -153,31 +201,6 @@ int	addRow_matrix(t_matrix *matrix)
 	return (matrix->y_size);
 }
 
-void	free_matrix(t_matrix *matrix)
-{
-	t_matrixColumn	*col_target;
-	t_matrixRow		*row_target;
-
-	if (matrix == NULL)
-	{
-		return ;
-	}
-	col_target = matrix->values;
-	while (col_target != NULL)
-	{
-		row_target = col_target->row;
-		while (row_target != NULL)
-		{
-			col_target->row = row_target->nextRow;
-			free(row_target);
-			row_target = col_target->row;
-		}
-		matrix->values = col_target->nextColumn;
-		free(col_target);
-		col_target = matrix->values;
-	}
-	free(matrix);
-}
 
 float	*get_matrix(t_matrix *matrix, unsigned int x, unsigned int y)
 {
@@ -247,7 +270,7 @@ void	init_matrix(t_matrix *matrix)
 
 	if (matrix == NULL)
 	{
-		return ;
+		return;
 	}
 	col_target = matrix->values;
 	row_target = NULL;
@@ -266,41 +289,16 @@ void	init_matrix(t_matrix *matrix)
 	}
 }
 
-void	print_matrix(t_matrix *matrix)
-{
-	unsigned int	x;
-	unsigned int	y;
-
-	y = 0;
-	while (matrix && y < matrix->y_size)
-	{
-		x = 0;
-		while (x < matrix->x_size)
-		{
-			if (x != matrix->x_size - 1)
-			{
-				printf("%f ", *get_matrix(matrix, x, y));
-			}
-			else
-			{
-				printf("%f", *get_matrix(matrix, x, y));
-			}
-			x++;
-		}
-		printf("\n");
-		y++;
-	}
-}
 
 /*
 void	*actions_inMatrix(t_matrix matrix, int (*condition)(unsigned int,
-unsigned int), void *(*action)(int*))
+unsigned	int), void *(*action)(int*))
 {
 unsigned int	x;
 unsigned int	y;
 t_matrixColumn	*col_target;
-t_matrixRow		*row_target;
-void			*result;
+t_matrixRow	*row_target;
+void	*result;
 
 x = 0;
 y = 0;
