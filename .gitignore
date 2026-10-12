@@ -1,5 +1,7 @@
 out/
 .cache/
+venv/
+
 #test/
 CLAUDE.md
 compile_commands.json
