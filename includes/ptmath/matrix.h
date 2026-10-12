@@ -14,14 +14,18 @@ void							free_matrix(t_matrix *matrix);
 void							print_matrix(t_matrix *matrix);
 
 // Convert
-t_matrix						*coord2_toMatrix(t_coord2 vec);
+t_matrix						*coord2_toMatrix(t_coord2 coord);
 t_matrix						*vector2_toMatrix(t_vector2 vec);
-t_matrix						*coord3_toMatrix(t_coord3 vec);
+t_matrix						*coord3_toMatrix(t_coord3 coord);
 t_matrix						*vector3_toMatrix(t_vector3 vec);
-t_coord2						*matrix_toCoord2(t_matrix *matrix);
-t_coord3						*matrix_toCoord3(t_matrix *matrix);
-t_vector2						*matrix_toVector2(t_matrix *matrix);
-t_vector3						*matrix_toVector3(t_matrix *matrix);
+t_coord2						*matrix_toCoord2(t_matrix *matrix,
+unsigned int x_pos);
+t_coord3						*matrix_toCoord3(t_matrix *matrix,
+unsigned int x_pos);
+t_vector2						*matrix_toVector2(t_matrix *matrix,
+unsigned int x_pos);
+t_vector3						*matrix_toVector3(t_matrix *matrix,
+unsigned int x_pos);
 
 // Manual edit
 float							*set_matrix(t_matrix *matrix, unsigned int x,
