@@ -32,6 +32,9 @@ float							*set_matrix(t_matrix *matrix, unsigned int x,
 unsigned int y, int value);
 float							*get_matrix(t_matrix *matrix, unsigned int x,
 unsigned int y);
+unsigned int					get_Xsize_matrix(t_matrix *matrix);
+unsigned int					get_Ysize_matrix(t_matrix *matrix);
+
 int								addColumn_matrix(t_matrix *matrix);
 int								insertColumn_matrix(t_matrix *matrix,
 unsigned int x);

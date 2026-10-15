@@ -11,7 +11,7 @@ LIBS := -lm -lptmath
 FSANITIZE := -fsanitize=address,leak,undefined
 
 CC_FLAGS = -Werror -Wextra -Wall -std=c99 -pedantic -O2
-CC_DEBUGFLAGS := -g -O2 #$(FSANITIZE)
+CC_DEBUGFLAGS := -g -O2 $(FSANITIZE)
 INC_FLAGS := $(INC_DIR) -MMD -MP
 LIB_FLAGS := $(LIB_DIR) $(LIBS)
 
@@ -23,7 +23,10 @@ all: $(EXEC)
 %.o: %.c
 	$(CC) $(CC_FLAGS) $(INC_FLAGS) -o $@ -c $<
 
-$(EXEC): $(OBJ)
+../out/Debug/libptmath.a:
+	cmake --build $(LIB_DIR)
+
+$(EXEC): $(OBJ) ../out/Debug/libptmath.a
 	$(CC) $^ -o $@ $(LIB_FLAGS)
 
 debug: CC_FLAGS := $(CC_DEBUGFLAGS)

@@ -1,11 +1,15 @@
-#include "ptmath/matrix.h"
 #include <ptmath/ptmath.h>
 #include <stdio.h>
-#include <unistd.h>
 
 int	main(void)
 {
-	t_matrix *matrix = new_matrix(4, 4);
+	t_matrix	*matrix;
+
+	matrix = new_matrix(2, 2);
+	set_matrix(matrix, 0, 0, 5.0f);
+	set_matrix(matrix, 0, 1, 10.0f);
+	rmColumn_matrix(matrix, 0);
+	printf("Size x : %i\n", get_Xsize_matrix(matrix));
 	print_matrix(matrix);
 	/*
 	addRow_matrix(matrix);
@@ -15,6 +19,5 @@ int	main(void)
 	addColumn_matrix(matrix);
 	print_matrix(matrix);
 	 */
-
 	free_matrix(matrix);
 }

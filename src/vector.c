@@ -147,5 +147,6 @@ void	print_coord3(t_coord3 coord)
 
 void	print_vector3(t_vector3 vec)
 {
-	printf("VECTOR3 - (x: %f, y: %f, z: %f, w: %f)\n", vec.x, vec.y, vec.z, vec.w);
+	printf("VECTOR3 - (x: %f, y: %f, z: %f, w: %f)\n", vec.x, vec.y, vec.z,
+	vec.w);
 }
