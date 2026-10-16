@@ -384,34 +384,33 @@ int	rmColumn_matrix(t_matrix *matrix, unsigned int x)
 		col_target->index--;
 		col_target = col_target->nextColumn;
 	}
-	if (col_target->index == x + 1)
+	if (x == matrix->x_size - 1)
 	{
-		row_target = col_target->nextColumn->row;
+		row_target = col_target->row;
 		while (row_target != NULL)
 		{
-			col_target->nextColumn->row = row_target->nextRow;
+			col_target->row = row_target->nextRow;
 			free(row_target);
-			row_target = col_target->nextColumn->row;
+			row_target = col_target->row;
 		}
-		col_ptr = col_target->nextColumn;
-		col_target->nextColumn = col_ptr->nextColumn;
-		free(col_ptr);
-		col_ptr = matrix->values;
+		matrix->values = col_target->nextColumn;
+		free(col_target);
 		matrix->x_size--;
 	}
-	else if (x == 0 && matrix->x_size == 1)
+	else if (col_target != NULL && col_target->index == x + 1)
 	{
-		row_target = col_target->nextColumn->row;
+		col_target->index--;
+		col_ptr = col_target->nextColumn;
+		row_target = col_ptr->row;
 		while (row_target != NULL)
 		{
-			col_target->nextColumn->row = row_target->nextRow;
+			col_ptr->row = row_target->nextRow;
 			free(row_target);
-			row_target = col_target->nextColumn->row;
+			row_target = col_ptr->row;
 		}
-		free(col_target);
-		matrix->x_size = 0;
-		matrix->y_size = 0;
-		matrix->values = 0;
+		col_target->nextColumn = col_ptr->nextColumn;
+		free(col_ptr);
+		matrix->x_size--;
 	}
 	return (matrix->x_size);
 }
