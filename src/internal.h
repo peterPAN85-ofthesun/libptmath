@@ -26,4 +26,6 @@ typedef struct s_matrix
 	t_matrixColumn	*values;
 }							t_matrix;
 
+// int							check_matrixIndex(t_matrix *matrix);
+
 #endif // !INTERNAL_H
