@@ -1,5 +1,5 @@
-#include "internal.h"
 #include "ptmath/matrix.h"
+#include "internal.h"
 #include <ptmath/ptmath.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -50,7 +50,7 @@ void	free_matrix(t_matrix *matrix)
 
 	if (matrix == NULL)
 	{
-		return ;
+		return;
 	}
 	col_target = matrix->values;
 	while (col_target != NULL)
@@ -234,7 +234,7 @@ t_vector3	*matrix_toVector3(t_matrix *matrix, unsigned int x_pos)
 }
 
 float	*set_matrix(t_matrix *matrix, unsigned int x, unsigned int y,
-		float value)
+float	value)
 {
 	t_matrixColumn	*col_target;
 	t_matrixRow		*row_target;
@@ -253,8 +253,7 @@ float	*set_matrix(t_matrix *matrix, unsigned int x, unsigned int y,
 			row_target = row_target->nextRow;
 		}
 	}
-	if (row_target != NULL && col_target != NULL && row_target->index == y
-		&& col_target->index == x)
+	if (row_target != NULL && col_target != NULL && row_target->index == y && col_target->index == x)
 	{
 		row_target->value = value;
 		return (&(row_target->value));
@@ -281,10 +280,10 @@ float	*setFromArray_matrix(t_matrix *matrix, float *array, unsigned int size)
 			i++;
 			x++;
 			if (result == NULL)
-				break ;
+			break;
 		}
 		if (result == NULL)
-			break ;
+		break;
 		y++;
 	}
 	return (result);
@@ -316,15 +315,9 @@ float	*get_matrix(t_matrix *matrix, unsigned int x, unsigned int y)
 	return (NULL);
 }
 
-unsigned int	get_Xsize_matrix(t_matrix *matrix)
-{
-	return (matrix->x_size);
-}
+unsigned int	get_Xsize_matrix(t_matrix *matrix) { return (matrix->x_size); }
 
-unsigned int	get_Ysize_matrix(t_matrix *matrix)
-{
-	return (matrix->y_size);
-}
+unsigned int	get_Ysize_matrix(t_matrix *matrix) { return (matrix->y_size); }
 
 int	addColumn_matrix(t_matrix *matrix)
 {
@@ -342,8 +335,7 @@ int	addColumn_matrix(t_matrix *matrix)
 			new_col->nextColumn = NULL;
 			new_col->row = NULL;
 			matrix->values = new_col;
-		}
-		else
+		} else
 		{
 			new_col->nextColumn = matrix->values;
 			new_col->index = matrix->values->index + 1;
@@ -363,7 +355,7 @@ int	addColumn_matrix(t_matrix *matrix)
 				}
 				matrix->values = matrix->values->nextColumn;
 				free(new_col);
-				break ;
+				break;
 			}
 			new_row->value = 0.0f;
 			if (new_col->row == NULL)
@@ -371,8 +363,7 @@ int	addColumn_matrix(t_matrix *matrix)
 				new_col->row = new_row;
 				new_row->index = 0;
 				new_row->nextRow = NULL;
-			}
-			else
+			} else
 			{
 				new_row->nextRow = new_col->row;
 				new_col->row = new_row;
@@ -418,7 +409,7 @@ int	insertColumn_matrix(t_matrix *matrix, unsigned int x)
 			if (new_row == NULL)
 			{
 				rmColumn_matrix(matrix, x);
-				break ;
+				break;
 			}
 			new_row->index = y;
 			new_row->nextRow = new_col->row;
@@ -446,8 +437,7 @@ void	chColumn_matrix(t_matrix *matrix, unsigned int xa, unsigned int xb)
 	{
 		col_target_b = col_target_b->nextColumn;
 	}
-	if (col_target_a != NULL && col_target_b != NULL
-		&& col_target_a != col_target_b)
+	if (col_target_a != NULL && col_target_b != NULL && col_target_a != col_target_b)
 	{
 		tmp = col_target_a->row;
 		col_target_a->row = col_target_b->row;
@@ -478,8 +468,7 @@ int	rmColumn_matrix(t_matrix *matrix, unsigned int x)
 		}
 		matrix->values = col_target->nextColumn;
 		free(col_target);
-	}
-	else if (col_target != NULL && col_target->index == x + 1)
+	} else if (col_target != NULL && col_target->index == x + 1)
 	{
 		col_target->index--;
 		col_ptr = col_target->nextColumn;
@@ -526,8 +515,7 @@ int	addRow_matrix(t_matrix *matrix)
 			new_row->nextRow = NULL;
 			new_row->index = 0;
 			col_target->row = new_row;
-		}
-		else
+		} else
 		{
 			new_row->nextRow = col_target->row;
 			new_row->index = new_row->nextRow->index + 1;
@@ -610,8 +598,7 @@ void	chRow_matrix(t_matrix *matrix, unsigned int ya, unsigned int yb)
 		{
 			row_target_b = row_target_b->nextRow;
 		}
-		if (row_target_a != NULL && row_target_b != NULL
-			&& row_target_a != row_target_b)
+		if (row_target_a != NULL && row_target_b != NULL && row_target_a != row_target_b)
 		{
 			tmp = row_target_a->value;
 			row_target_a->value = row_target_b->value;
@@ -640,8 +627,7 @@ int	rmRow_matrix(t_matrix *matrix, unsigned int y)
 		{
 			col_target->row = row_target->nextRow;
 			free(row_target);
-		}
-		else if (row_target != NULL && row_target->index == y + 1)
+		} else if (row_target != NULL && row_target->index == y + 1)
 		{
 			row_target->index--;
 			row_ptr = row_target->nextRow;
@@ -661,7 +647,7 @@ void	init_matrix(t_matrix *matrix)
 
 	if (matrix == NULL)
 	{
-		return ;
+		return;
 	}
 	col_target = matrix->values;
 	row_target = NULL;
@@ -673,8 +659,7 @@ void	init_matrix(t_matrix *matrix)
 			if (row_target->index == col_target->index)
 			{
 				row_target->value = 1.0f;
-			}
-			else
+			} else
 			{
 				row_target->value = 0.0f;
 			}
@@ -692,7 +677,7 @@ void	reset_matrix(t_matrix *matrix)
 	{
 		if (matrix == NULL)
 		{
-			return ;
+			return;
 		}
 		col_target = matrix->values;
 		row_target = NULL;
@@ -710,7 +695,7 @@ void	reset_matrix(t_matrix *matrix)
 }
 
 void	copy_matrix(t_matrix *dest, t_matrix *src, unsigned int x_offset,
-		unsigned int y_offset)
+unsigned int	y_offset)
 {
 	unsigned int	x;
 	unsigned int	y;
@@ -730,8 +715,7 @@ void	copy_matrix(t_matrix *dest, t_matrix *src, unsigned int x_offset,
 		y = 0;
 		while (y < src->x_size)
 		{
-			set_matrix(dest, x + x_offset, y + y_offset, *get_matrix(src, x,
-					y));
+			set_matrix(dest, x + x_offset, y + y_offset, *get_matrix(src, x, y));
 			y++;
 		}
 		x++;
@@ -767,8 +751,7 @@ t_matrix	*sum_matrix(t_matrix *a, t_matrix *b)
 		y = 0;
 		while (y < a->y_size)
 		{
-			set_matrix(result, x, y, *get_matrix(a, x, y) + *get_matrix(b, x,
-					y));
+			set_matrix(result, x, y, *get_matrix(a, x, y) + *get_matrix(b, x, y));
 			y++;
 		}
 		x++;
@@ -858,17 +841,24 @@ t_matrix	*multiply_matrix(t_matrix *a, t_matrix *b)
 t_matrix	*triangleGauss_matrix(t_matrix *matrix)
 {
 	t_matrix		*result;
+	float			*ptr;
 	unsigned int	i;
 	unsigned int	k;
 
 	i = 0;
 	k = 0;
 	if (matrix->x_size != matrix->y_size)
-		return (NULL);
-	result = dup_matrix(matrix);
-	while (*get_matrix(result, 0, 0))
 	{
+		return (NULL);
 	}
+	result = dup_matrix(matrix);
+	ptr = get_matrix(result, 0, 0);
+	while (*ptr == 0.0f && i < result->y_size)
+	{
+		i++;
+		chColumn_matrix(result, 0, i);
+	}
+	i = 0;
 	return (result);
 }
 
@@ -905,8 +895,8 @@ unsigned	int), void *(*action)(int*))
 unsigned int	x;
 unsigned int	y;
 t_matrixColumn	*col_target;
-t_matrixRow		*row_target;
-void			*result;
+t_matrixRow	*row_target;
+void	*result;
 
 x = 0;
 y = 0;
