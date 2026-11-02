@@ -29,7 +29,7 @@ t_vector3						*matrix_toVector3(t_matrix *matrix,
 
 // Manual edit
 float							*set_matrix(t_matrix *matrix, unsigned int x,
-									unsigned int y, int value);
+									unsigned int y, float value);
 float							*setFromArray_matrix(t_matrix *matrix,
 									float *array, unsigned int size);
 float							*get_matrix(t_matrix *matrix, unsigned int x,
@@ -69,6 +69,7 @@ t_matrix						*directSum_matrix(t_matrix *a, t_matrix *b);
 t_matrix						*multiplier_matrix(t_matrix *matrix,
 									float mult);
 t_matrix						*multiply_matrix(t_matrix *a, t_matrix *b);
+t_matrix						*triangleGauss_matrix(t_matrix *matrix);
 int								det_matrix(t_matrix *matrix);
 t_matrix						*transpose_matrix(t_matrix *matrix);
 t_matrix						*inverse_matrix(t_matrix *matrix);

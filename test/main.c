@@ -1,60 +1,32 @@
 #include "ptmath/matrix.h"
 #include <ptmath/ptmath.h>
 #include <stdio.h>
-#include <stdlib.h>
 
-int	main(int argc, char **argv)
+int	main(void)
 {
 	t_matrix	*matrix_a;
 	t_matrix	*matrix_b;
 	t_matrix	*matrix;
-	int			args;
+	t_matrix	*test;
+	float		tab_a[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+				16};
+	float		tab_b[] = {11, 24, 3, 74, 105, 0.6f, 57, 88, 9, 1.0f, 11.2f,
+				1.2f, 130, 104, 1115, 26};
 
-	if (argc < 2)
-	{
-		args = 0;
-	}
-	else
-	{
-		args = atoi(argv[1]);
-	}
 	matrix_a = new_matrix(4, 4);
 	matrix_b = new_matrix(4, 4);
-	set_matrix(matrix_a, 0, 0, 1);
-	set_matrix(matrix_a, 1, 0, 2);
-	set_matrix(matrix_a, 2, 0, 3);
-	set_matrix(matrix_a, 3, 0, 4);
-	set_matrix(matrix_a, 0, 1, 5);
-	set_matrix(matrix_a, 1, 1, 6);
-	set_matrix(matrix_a, 2, 1, 7);
-	set_matrix(matrix_a, 3, 1, 8);
-	set_matrix(matrix_a, 0, 2, 9);
-	set_matrix(matrix_a, 1, 2, 10);
-	set_matrix(matrix_a, 2, 2, 11);
-	set_matrix(matrix_a, 3, 2, 12);
-	set_matrix(matrix_a, 0, 3, 13);
-	set_matrix(matrix_a, 1, 3, 14);
-	set_matrix(matrix_a, 2, 3, 15);
-	set_matrix(matrix_a, 3, 3, 16);
-	set_matrix(matrix_b, 0, 0, 1);
-	set_matrix(matrix_b, 1, 0, 0);
-	set_matrix(matrix_b, 2, 0, 2);
-	set_matrix(matrix_b, 3, 0, 0);
-	set_matrix(matrix_b, 0, 1, 0);
-	set_matrix(matrix_b, 1, 1, 1);
-	set_matrix(matrix_b, 2, 1, 0);
-	set_matrix(matrix_b, 3, 1, 2);
-	set_matrix(matrix_b, 0, 2, 1);
-	set_matrix(matrix_b, 1, 2, 0);
-	set_matrix(matrix_b, 2, 2, 1);
-	set_matrix(matrix_b, 3, 2, 0);
-	set_matrix(matrix_b, 0, 3, 0);
-	set_matrix(matrix_b, 1, 3, 1);
-	set_matrix(matrix_b, 2, 3, 0);
-	set_matrix(matrix_b, 3, 3, 1);
-	matrix = multiply_matrix(matrix_a, matrix_b);
-	print_matrix(matrix);
-	printf("Check index : %i\n", check_matrixIndex(matrix));
+	matrix = NULL;
+	test = new_matrix(4, 4);
+	if (matrix_a != NULL && matrix_b != NULL)
+	{
+		setFromArray_matrix(matrix_a, tab_a, 16);
+		setFromArray_matrix(matrix_b, tab_b, 16);
+		matrix = multiply_matrix(matrix_a, matrix_b);
+		print_matrix(matrix_a);
+		print_matrix(matrix_b);
+		print_matrix(matrix);
+		printf("Check index : %i\n", check_matrixIndex(matrix));
+	}
 	free_matrix(matrix);
 	free_matrix(matrix_a);
 	free_matrix(matrix_b);

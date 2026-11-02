@@ -1,4 +1,5 @@
 #include "internal.h"
+#include "ptmath/matrix.h"
 #include <ptmath/ptmath.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -232,7 +233,8 @@ t_vector3	*matrix_toVector3(t_matrix *matrix, unsigned int x_pos)
 	return (result);
 }
 
-float	*set_matrix(t_matrix *matrix, unsigned int x, unsigned int y, int value)
+float	*set_matrix(t_matrix *matrix, unsigned int x, unsigned int y,
+		float value)
 {
 	t_matrixColumn	*col_target;
 	t_matrixRow		*row_target;
@@ -258,6 +260,34 @@ float	*set_matrix(t_matrix *matrix, unsigned int x, unsigned int y, int value)
 		return (&(row_target->value));
 	}
 	return (NULL);
+}
+
+float	*setFromArray_matrix(t_matrix *matrix, float *array, unsigned int size)
+{
+	unsigned int	i;
+	unsigned int	x;
+	unsigned int	y;
+	float			*result;
+
+	i = 0;
+	y = 0;
+	result = NULL;
+	while (y < matrix->y_size && i < size)
+	{
+		x = 0;
+		while (x < matrix->x_size && i < size)
+		{
+			result = set_matrix(matrix, x, y, array[i]);
+			i++;
+			x++;
+			if (result == NULL)
+				break ;
+		}
+		if (result == NULL)
+			break ;
+		y++;
+	}
+	return (result);
 }
 
 float	*get_matrix(t_matrix *matrix, unsigned int x, unsigned int y)
@@ -471,6 +501,7 @@ int	addRow_matrix(t_matrix *matrix)
 {
 	t_matrixRow		*new_row;
 	t_matrixColumn	*col_target;
+	t_matrixColumn	*col_ptr;
 	unsigned int	x;
 
 	col_target = matrix->values;
@@ -479,14 +510,15 @@ int	addRow_matrix(t_matrix *matrix)
 		new_row = malloc(sizeof(t_matrixRow));
 		if (new_row == NULL)
 		{
-			col_target = matrix->values;
-			while (col_target->row->index == matrix->y_size)
+			col_ptr = matrix->values;
+			while (col_ptr != col_target)
 			{
-				new_row = col_target->row;
-				col_target->row = new_row->nextRow;
+				new_row = col_ptr->row;
+				col_ptr->row = new_row->nextRow;
 				free(new_row);
+				col_ptr = col_ptr->nextColumn;
 			}
-			break ;
+			return (matrix->y_size);
 		}
 		new_row->value = 0.0f;
 		if (col_target->row == NULL)
@@ -502,17 +534,6 @@ int	addRow_matrix(t_matrix *matrix)
 			col_target->row = new_row;
 		}
 		col_target = col_target->nextColumn;
-	}
-	if (col_target != NULL)
-	{
-		col_target = matrix->values;
-		while (col_target->row->index != matrix->y_size)
-		{
-			new_row = col_target->row;
-			col_target->row = col_target->row->nextRow;
-			free(new_row);
-			col_target = col_target->nextColumn;
-		}
 	}
 	matrix->y_size = matrix->values->row->index + 1;
 	return (matrix->y_size);
@@ -833,6 +854,24 @@ t_matrix	*multiply_matrix(t_matrix *a, t_matrix *b)
 	}
 	return (result);
 }
+
+t_matrix	*triangleGauss_matrix(t_matrix *matrix)
+{
+	t_matrix		*result;
+	unsigned int	i;
+	unsigned int	k;
+
+	i = 0;
+	k = 0;
+	if (matrix->x_size != matrix->y_size)
+		return (NULL);
+	result = dup_matrix(matrix);
+	while (*get_matrix(result, 0, 0))
+	{
+	}
+	return (result);
+}
+
 int	check_matrixIndex(t_matrix *matrix)
 {
 	t_matrixColumn	*col_target;
