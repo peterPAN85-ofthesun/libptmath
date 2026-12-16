@@ -1,6 +1,7 @@
 out/
 .cache/
 venv/
+garbage/
 
 #test/
 CLAUDE.md
