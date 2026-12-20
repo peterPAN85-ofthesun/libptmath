@@ -39,6 +39,7 @@ target_sources(ptmath
 	${SRC_DIR}matrix/init_matrix.c
 	${SRC_DIR}matrix/insertColomn_matrix.c
 	${SRC_DIR}matrix/insertRow_matrix.c
+	${SRC_DIR}matrix/inverse_matrix.c
 	${SRC_DIR}matrix/matrix_toCoord2.c
 	${SRC_DIR}matrix/matrix_toCoord3.c
 	${SRC_DIR}matrix/matrix_toVector2.c
@@ -53,6 +54,7 @@ target_sources(ptmath
 	${SRC_DIR}matrix/set_matrix.c
 	${SRC_DIR}matrix/setFromArray_matrix.c
 	${SRC_DIR}matrix/sum_matrix.c
+	${SRC_DIR}matrix/transpose_matrix.c
 	${SRC_DIR}matrix/vector2_toMatrix.c
 	${SRC_DIR}matrix/vector3_toMatrix.c
 

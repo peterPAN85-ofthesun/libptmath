@@ -44,7 +44,6 @@ static float	det_gauss(t_matrix *matrix)
 		}
 		pivot++;
 	}
-	print_matrix(dup);
 	lambda = 1.0f;
 	pivot = 0;
 	while (pivot < dup->x_size)
