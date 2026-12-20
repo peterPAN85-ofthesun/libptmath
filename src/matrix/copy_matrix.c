@@ -9,18 +9,10 @@ void	copy_matrix(t_matrix *dest, t_matrix *src, unsigned int x_offset,
 
 	x = 0;
 	y = 0;
-	while (dest->x_size < src->x_size)
-	{
-		addColumn_matrix(dest);
-	}
-	while (dest->y_size < src->y_size)
-	{
-		addRow_matrix(dest);
-	}
-	while (x < src->x_size)
+	while (x < src->x_size && x < dest->x_size - x_offset)
 	{
 		y = 0;
-		while (y < src->x_size)
+		while (y < src->x_size && y < dest->y_size - y_offset)
 		{
 			set_matrix(dest, x + x_offset, y + y_offset, *get_matrix(src, x,
 					y));

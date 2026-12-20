@@ -30,6 +30,7 @@ target_sources(ptmath
 	${SRC_DIR}matrix/coord2_toMatrix.c
 	${SRC_DIR}matrix/coord3_toMatrix.c
 	${SRC_DIR}matrix/copy_matrix.c
+	${SRC_DIR}matrix/det_matrix.c
 	${SRC_DIR}matrix/directSum_matrix.c
 	${SRC_DIR}matrix/dup_matrix.c
 	${SRC_DIR}matrix/free_matrix.c
@@ -52,7 +53,6 @@ target_sources(ptmath
 	${SRC_DIR}matrix/set_matrix.c
 	${SRC_DIR}matrix/setFromArray_matrix.c
 	${SRC_DIR}matrix/sum_matrix.c
-	${SRC_DIR}matrix/triangleGauss_matrix.c
 	${SRC_DIR}matrix/vector2_toMatrix.c
 	${SRC_DIR}matrix/vector3_toMatrix.c
 
