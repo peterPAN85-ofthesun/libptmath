@@ -1,7 +1,5 @@
 #include "../internal.h"
-#include "ptmath/matrix.h"
 #include <ptmath/ptmath.h>
-#include <stdio.h>
 #include <unistd.h>
 
 static void	unit_pass(t_matrix *origin, t_matrix *result, unsigned int pivot)
