@@ -1,23 +1,22 @@
 #include "../internal.h"
+#include "ptmath/matrix.h"
 #include <ptmath/ptmath.h>
 #include <stdio.h>
 #include <unistd.h>
 
-static void	unit_pass(t_matrix *origin, t_matrix *result)
+static void	unit_pass(t_matrix *origin, t_matrix *result, unsigned int pivot)
 {
-	float			tmp_result;
-	float			tmp_origin;
 	float			lambda;
 	unsigned int	col;
 
-	lambda = *get_matrix(origin, origin->x_size - 1, origin->y_size - 1);
 	col = 0;
-	while (col < origin->x_size)
+	lambda = *get_matrix(origin, pivot, pivot);
+	while (col < origin->y_size)
 	{
-		tmp_origin = *get_matrix(origin, col, origin->y_size - 1);
-		tmp_result = *get_matrix(result, col, result->y_size - 1);
-		set_matrix(origin, col, origin->y_size - 1, tmp_origin / lambda);
-		set_matrix(result, col, result->y_size - 1, tmp_result / lambda);
+		set_matrix(origin, col, pivot, *get_matrix(origin, col, pivot)
+			/ lambda);
+		set_matrix(result, col, pivot, *get_matrix(result, col, pivot)
+			/ lambda);
 		col++;
 	}
 }
@@ -32,15 +31,9 @@ static t_matrix	*first_pass(t_matrix *origin, t_matrix *result)
 	pivot = 0;
 	while (pivot < origin->x_size - 1)
 	{
-		row = pivot;
 		if (!*get_matrix(origin, pivot, pivot))
-		{
-			while (row < origin->x_size && !*get_matrix(origin, pivot, row))
-				row++;
-			if (row == origin->x_size)
-				return (NULL);
-			chRow_matrix(origin, pivot, row);
-		}
+			return (NULL);
+		unit_pass(origin, result, pivot);
 		row = pivot + 1;
 		while (row < origin->y_size)
 		{
@@ -59,10 +52,6 @@ static t_matrix	*first_pass(t_matrix *origin, t_matrix *result)
 		}
 		pivot++;
 	}
-	unit_pass(origin, result);
-	printf("---- 2 ----\n");
-	print_matrix(origin);
-	print_matrix(result);
 	return (result);
 }
 
@@ -76,15 +65,9 @@ static t_matrix	*sec_pass(t_matrix *origin, t_matrix *result)
 	pivot = origin->x_size;
 	while (pivot > 0)
 	{
-		row = pivot;
 		if (!*get_matrix(origin, pivot, pivot))
-		{
-			while (row > 0 && !*get_matrix(origin, pivot - 1, row - 1))
-				row--;
-			if (row == 0)
-				return (NULL);
-			chRow_matrix(origin, pivot - 1, row - 1);
-		}
+			return (NULL);
+		unit_pass(origin, result, pivot - 1);
 		row = pivot - 1;
 		while (row > 0)
 		{
@@ -103,9 +86,6 @@ static t_matrix	*sec_pass(t_matrix *origin, t_matrix *result)
 		}
 		pivot--;
 	}
-	printf("---- 3 ----\n");
-	print_matrix(origin);
-	print_matrix(result);
 	return (result);
 }
 
@@ -116,9 +96,6 @@ t_matrix	*inverse_matrix(t_matrix *matrix)
 
 	result = new_matrix(matrix->x_size, matrix->y_size);
 	origin = dup_matrix(matrix);
-	printf("---- 1 ----\n");
-	print_matrix(origin);
-	print_matrix(result);
 	if (result != NULL && origin != NULL)
 	{
 		if (!first_pass(origin, result))

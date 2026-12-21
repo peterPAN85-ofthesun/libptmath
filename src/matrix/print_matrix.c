@@ -8,6 +8,11 @@ void	print_matrix(t_matrix *matrix)
 	unsigned int	y;
 
 	y = 0;
+	if (matrix == NULL)
+	{
+		printf("MATRIX NULL\n");
+		return ;
+	}
 	printf("MATRIX %ix%i :\n", matrix->x_size, matrix->y_size);
 	while (matrix && y < matrix->y_size)
 	{
