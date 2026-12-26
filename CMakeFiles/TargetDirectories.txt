@@ -1,0 +1,3 @@
+/home/gregoire/Documents/Scripts/libptmath/CMakeFiles/ptmath.dir
+/home/gregoire/Documents/Scripts/libptmath/CMakeFiles/edit_cache.dir
+/home/gregoire/Documents/Scripts/libptmath/CMakeFiles/rebuild_cache.dir
