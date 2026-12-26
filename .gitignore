@@ -13,4 +13,4 @@ compile_commands.json
 *.d
 a.out
 
-
+.gitignore
