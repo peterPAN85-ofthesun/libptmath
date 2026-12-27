@@ -214,3 +214,5 @@ gcc your_project.c -L "./the/way/to/ptmath/build/" -lptmath -o your_executable
 
 # Ressources
 
+**Matrix definition :** (https://en.wikipedia.org/wiki/Matrix_(mathematics))
+**Vector definition :** (https://en.wikipedia.org/wiki/Vector_(mathematics_and_physics))
