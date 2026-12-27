@@ -43,14 +43,14 @@ typedef struct s_coord3
 	float	x;
 	float	y;
 	float	z;
-}					t_coord3;
+}					            t_coord3;
 
 typedef struct s_vector2
 {
 	float	x;
 	float	y;
 	float	w;
-}					t_vector2;
+}					            t_vector2;
 
 typedef struct s_vector3
 {
@@ -58,7 +58,7 @@ typedef struct s_vector3
 	float	y;
 	float	z;
 	float	w;
-}					  t_vector3;
+}					            t_vector3;
 
 typedef struct s_matrix			t_matrix;
 ```
@@ -74,8 +74,7 @@ float				getNormRoot_v2(struct s_vector2 vec);
 float				scalar_v2(struct s_vector2 vec1, struct s_vector2 vec2);
 struct s_vector2	*vectorial_v2(struct s_vector2 vec1, struct s_vector2 vec2);
 struct s_vector2	*normalize_v2(struct s_vector2 vec);
-struct s_coord2		*toCoordonate_v2(struct s_vector2 vec,
-						struct s_coord2 coord);
+struct s_coord2		*toCoordonate_v2(struct s_vector2 vec, struct s_coord2 coord);
 void				print_coord2(t_coord2 coord);
 void				print_vector2(t_vector2 vec);
 
@@ -156,6 +155,11 @@ void							copy_matrix(t_matrix *dest, t_matrix *src,
 									unsigned int x_offset,
 									unsigned int y_offset);
 t_matrix						*dup_matrix(t_matrix *matrix);
+/*
+void	*actions_inMatrix(t_matrix matrix,
+int (*condition)(unsigned int, unsigned int),
+void							*(*action)(int*));
+ */
 
 // Matrix opérations
 t_matrix						*sum_matrix(t_matrix *a, t_matrix *b);
@@ -171,15 +175,34 @@ int								check_matrixIndex(t_matrix *matrix);
 ```
 
 
-| Functions        | Description                             |
-| ---------------- | --------------------------------------- |
-| `new_matrix`     | create a new matrix                     |
-| `free_matrix`    | free a matrix                           |
-| `print_matrix`   | display a matrix in the standard output |
-| coordX_toMatrix  | create a 1 x X matrix from coord        |
-| vectorX_toMatrix | create a 1 x X matrix from vector       |
-| matrix_toVectorX |                                         |
-|                  |                                         |
+| Functions                    | Description                                                                                                                     |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `new_matrix`                 | create a new matrix                                                                                                             |
+| `free_matrix`                | free a matrix                                                                                                                   |
+| `print_matrix`               | display a matrix in the standard output                                                                                         |
+| `coordX_toMatrix`            | create a 1 x X matrix from coord                                                                                                |
+| `vectorX_toMatrix`           | create a 1 x X matrix from vector                                                                                               |
+| `set_matrix`                 | set the value of a specific coord. Return the adress of this value                                                              |
+| `setFromArray_matrix`        | set the values of the matrix from an array. All of first values are set. Be ensure that the array is'nt bigger than the matrix. |
+| `get_matrix`                 | return the adress of a specific coord                                                                                           |
+| `get_Xsize_matrix`           | Return the size in X                                                                                                            |
+| `get_Ysize_matrix`           | Return the size in Y                                                                                                            |
+| `add<Column\|Row>_matrix`    | Add a Column or Row at the matrix. Retrun the size at X or Y.                                                                   |
+| `insert<Column\|Row>_matrix` | Insert a Column or Row in the matrix. Retrun the size at X or Y.                                                                |
+| `ch<Column\|Row>_matrix`     | Swap two Colomn or Row of matrix.                                                                                               |
+| `ext<Column\|Row>_matrix`    | Extract a Colomn and Row and return it as a new matrix.                                                                         |
+| `rm<Column\|Row>_matrix`     | Remove a Column or Row from the matrix. Return the size at X or Y.                                                              |
+| `init_matrix`                | Initialize the matrix in unit matrix                                                                                            |
+| `reset_matrix`               | Reset to 0 all values from matrix                                                                                               |
+| `copy_matrix`                | Copy a source matrix in a dest matrix at the coordonates (x_offset ; y_offset).                                                 |
+| `dup_matrix`                 | Duplicate a matrix                                                                                                              |
+| `sum_matrix`                 | Do the sum of matrix A and B.                                                                                                   |
+| `directSum_matrix`           | Create a (xA + xB) x (yA + yB) Matrix, and copy both of them inside the new matrix                                              |
+| `multiplier_matrix`          | Multiply the matrix by a `float` value                                                                                          |
+| `multiply_matrix`            | Multiply two matrix together                                                                                                    |
+| `det_matrix`                 | Return matrix determinant                                                                                                       |
+| `transpose_matrix`           | Return transposed matrix                                                                                                        |
+| `inverse_matrix`             | Return inversed matrix                                                                                                          |
 
 ### Rules of compilation :
 
@@ -187,4 +210,7 @@ Compilation of your project :
 ```bash
 gcc your_project.c -L "./the/way/to/ptmath/build/" -lptmath -o your_executable
 ```
+
+
+# Ressources
 
