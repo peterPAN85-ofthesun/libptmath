@@ -92,12 +92,94 @@ void				print_vector3(t_vector3 vec);
 ```
 
 
-| Functions        | Description                                                                                                                                                                    | Parameters             | Return |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------- | ------ |
-| `getNorm_vX`     | Return the norm of the vector *a* (${}\sqrt{ x² + y² }{}$)                                                                                                                     | `struct s_vector2 vec` | float  |
-| `getNormRoot_vX` | Return the norm of the vector. Most economic than `getNorm_vX` because the is'nt sqrt function in the operation. Usefull to compare the length of two vectors. (${}x² + y²{}$) | `struct s_vector2 vec` | float  |
-| `scalar_vX`      | Return the scalar product of two vectors. ${}\vec{u} \cdot \vec{v}{}$                                                                                                          |                        |        |
+| Functions         | Description                                                                                                                                                                    | Parameters                                       | Return             |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------ | ------------------ |
+| `getNorm_vX`      | Return the norm of the vector (${}\sqrt{ x² + y² }{}$)                                                                                                                         | `struct s_vectorX vec`                           | `float`            |
+| `getNormRoot_vX`  | Return the norm of the vector. Most economic than `getNorm_vX` because the is'nt sqrt function in the operation. Usefull to compare the length of two vectors. (${}x² + y²{}$) | `struct s_vectorX vec`                           | `float`            |
+| `scalar_vX`       | Return the scalar product of two vectors. ${}\vec{u} \cdot \vec{v}{}$                                                                                                          | `struct s_vectorX u` ; `struct s_vectorX v`      | `float`            |
+| `vectorial_vX`    | Return the vectorial product of two vectors. ${}\vec{u} \wedge \vec{v}{}$                                                                                                      | `struct s_vectorX u` ; `struct s_vectorX v`      | `struct s_vectorX` |
+| `normalize_vX`    | Return the same vector (we keep the same direction) but with the norm adjested at one.                                                                                         | `struct s_vectorX vec`                           | `struct s_vectorX` |
+| `toCoordonate_vX` | Translate a coord with a vector.                                                                                                                                               | `struct s_vectorX vec` ; `struct s_coordX coord` | `struc s_coordX`   |
+| `print_coordX`    | Print coord  in standard output                                                                                                                                                | `struc s_coordX coord`                           | `void`             |
+| `print_vectorX`   | Print vector in standard output                                                                                                                                                | `struct s_vectorX vec`                           | `void`             |
+```C
+t_matrix						*new_matrix(unsigned int x_size,
+									unsigned int y_size);
+void							free_matrix(t_matrix *matrix);
+void							print_matrix(t_matrix *matrix);
 
+// Convert
+t_matrix						*coord2_toMatrix(t_coord2 coord);
+t_matrix						*vector2_toMatrix(t_vector2 vec);
+t_matrix						*coord3_toMatrix(t_coord3 coord);
+t_matrix						*vector3_toMatrix(t_vector3 vec);
+t_coord2						*matrix_toCoord2(t_matrix *matrix,
+									unsigned int x_pos);
+t_coord3						*matrix_toCoord3(t_matrix *matrix,
+									unsigned int x_pos);
+t_vector2						*matrix_toVector2(t_matrix *matrix,
+									unsigned int x_pos);
+t_vector3						*matrix_toVector3(t_matrix *matrix,
+									unsigned int x_pos);
+
+// Manual edit
+float							*set_matrix(t_matrix *matrix, unsigned int x,
+									unsigned int y, float value);
+float							*setFromArray_matrix(t_matrix *matrix,
+									float *array, unsigned int size);
+float							*get_matrix(t_matrix *matrix, unsigned int x,
+									unsigned int y);
+unsigned int					get_Xsize_matrix(t_matrix *matrix);
+unsigned int					get_Ysize_matrix(t_matrix *matrix);
+
+int								addColumn_matrix(t_matrix *matrix);
+int								insertColumn_matrix(t_matrix *matrix,
+									unsigned int x);
+void							chColumn_matrix(t_matrix *matrix,
+									unsigned int xa, unsigned int xb);
+t_matrix						*extColumn_matrix(t_matrix *matrix,
+									unsigned int row);
+int								rmColumn_matrix(t_matrix *matrix,
+									unsigned int x);
+int								addRow_matrix(t_matrix *matrix);
+int								insertRow_matrix(t_matrix *matrix,
+									unsigned int y);
+void							chRow_matrix(t_matrix *matrix, unsigned int ya,
+									unsigned int yb);
+t_matrix						*extRow_matrix(t_matrix *matrix,
+									unsigned int y);
+int								rmRow_matrix(t_matrix *matrix, unsigned int y);
+
+void							init_matrix(t_matrix *matrix);
+void							reset_matrix(t_matrix *matrix);
+void							copy_matrix(t_matrix *dest, t_matrix *src,
+									unsigned int x_offset,
+									unsigned int y_offset);
+t_matrix						*dup_matrix(t_matrix *matrix);
+
+// Matrix opérations
+t_matrix						*sum_matrix(t_matrix *a, t_matrix *b);
+t_matrix						*directSum_matrix(t_matrix *a, t_matrix *b);
+t_matrix						*multiplier_matrix(t_matrix *matrix,
+									float mult);
+t_matrix						*multiply_matrix(t_matrix *a, t_matrix *b);
+float							det_matrix(t_matrix *matrix);
+t_matrix						*transpose_matrix(t_matrix *matrix);
+t_matrix						*inverse_matrix(t_matrix *matrix);
+
+int								check_matrixIndex(t_matrix *matrix);
+```
+
+
+| Functions        | Description                             |
+| ---------------- | --------------------------------------- |
+| `new_matrix`     | create a new matrix                     |
+| `free_matrix`    | free a matrix                           |
+| `print_matrix`   | display a matrix in the standard output |
+| coordX_toMatrix  | create a 1 x X matrix from coord        |
+| vectorX_toMatrix | create a 1 x X matrix from vector       |
+| matrix_toVectorX |                                         |
+|                  |                                         |
 
 ### Rules of compilation :
 
