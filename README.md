@@ -155,11 +155,6 @@ void							copy_matrix(t_matrix *dest, t_matrix *src,
 									unsigned int x_offset,
 									unsigned int y_offset);
 t_matrix						*dup_matrix(t_matrix *matrix);
-/*
-void	*actions_inMatrix(t_matrix matrix,
-int (*condition)(unsigned int, unsigned int),
-void							*(*action)(int*));
- */
 
 // Matrix opérations
 t_matrix						*sum_matrix(t_matrix *a, t_matrix *b);
